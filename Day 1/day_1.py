@@ -18,5 +18,15 @@ def part1():
     result = math.prod(top3)
     print("Part 1 Result: %d" % result)
 
+    part2(valueDict)
+
+def part2(valueDict):
+    sortedDict = {}
+    for key in sorted(valueDict, key=valueDict.get, reverse=False):
+        sortedDict[key] = valueDict[key]
+    bottom3 = (int(list(sortedDict)[0]), int(list(sortedDict)[1]), int(list(sortedDict)[2]))
+    result = math.prod(bottom3)
+    print("Part 2 Result: %d" % result)
+
 if __name__ == '__main__':
     part1()
