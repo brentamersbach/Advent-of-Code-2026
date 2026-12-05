@@ -1,4 +1,4 @@
-def part1(data):
+def part1(data: str):
     input_data = data
     grid: list[list[bool]] = []
 
@@ -28,7 +28,7 @@ def part1(data):
     print("Part 1 total squares: %s" % squares)
     return squares
 
-def part2(data, part1_total):
+def part2(data: str, part1_total: int):
     input_data = data
 
     grid: list[list[bool]] = []
@@ -42,32 +42,33 @@ def part2(data, part1_total):
                 row.append(False)
         grid.append(row)
 
-    squares = 0
+    squares = part1_total
 
     for row in range(0,len(grid) - 1):
         for col in range(1,len(grid[row])):
-            if grid[row][col]:
-                ul = (row, col)
+            if not grid[row][col]:
+                continue
 
-                for x_offset in range(1, ul[1] + 1):
-                    for y_offset in range(1, len(grid) - ul[0]):
-                        cand_x = ul[1] - x_offset
-                        cand_y = ul[0] + y_offset
-                        ll_cand = (cand_y, cand_x)
-                        if grid[ll_cand[0]][ll_cand[1]]:
-                            ll = ll_cand
+            ul = (row, col)
 
-                            side_len = ll[0] - ul[0]
+            for x_offset in range(1, ul[1] + 1):
+                for y_offset in range(1, len(grid) - ul[0]):
+                    cand_x = ul[1] - x_offset
+                    cand_y = ul[0] + y_offset
+                    ll_cand = (cand_y, cand_x)
+                    if not grid[ll_cand[0]][ll_cand[1]]:
+                        continue
 
-                            ur = (ul[0] + x_offset, ul[1] + side_len)
-                            lr = (ll[0] + x_offset, ll[1] + side_len)
+                    ll = ll_cand
+                    side_len = ll[0] - ul[0]
+                    ur = (ul[0] + x_offset, ul[1] + side_len)
+                    lr = (ll[0] + x_offset, ll[1] + side_len)
 
-                            try:
-                                if grid[ur[0]][ur[1]] & grid [lr[0]][lr[1]]:
-                                    squares += 1
-                            except:
-                                pass
-    squares += part1_total
+                    try:
+                        if grid[ur[0]][ur[1]] & grid [lr[0]][lr[1]]:
+                            squares += 1
+                    except:
+                        pass
     print("Part 2 total squares: %d" % squares)
 
     return
